@@ -126,47 +126,41 @@ export function Path({ c }: { c: Content }) {
           className="absolute bottom-0 start-[7px] top-0 w-0.5 lg:hidden"
           style={{ background: "linear-gradient(180deg, var(--blue) 0 64%, transparent 64%)" }}
         />
-        <span
-          aria-hidden="true"
-          className="absolute top-[7px] hidden h-0.5 lg:block"
-          style={{ insetInlineStart: "calc(16.666% - 16px)", insetInlineEnd: "50%", background: "var(--blue)" }}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute top-[7px] hidden h-0 border-t-2 border-dashed border-[var(--label-blue)] opacity-50 lg:block"
-          style={{ insetInlineStart: "50%", insetInlineEnd: "calc(16.666% - 16px)" }}
-        />
 
         <ol className="relative grid gap-14 lg:grid-cols-3 lg:gap-12">
           {path.experience.map((job, i) => {
             // Earlier roles are blue; the current one (the last) glows orange.
             const past = i < path.experience.length - 1;
             return (
-            <Reveal as="li" key={job.role} delay={i * 0.15} className="relative flex flex-col gap-2.5 ps-10 lg:ps-0 lg:pt-12">
-              <span
-                aria-hidden="true"
-                className="absolute start-0 top-0 h-4 w-4 rounded-full"
-                style={past ? { background: "var(--label-blue)" } : { background: "#FFB15C", boxShadow: "0 0 18px #FF8A2B" }}
-              />
-              <span className={`label text-[12px] tracking-[0.3em] ${past ? "text-label-blue" : "text-label-orange"}`}>
-                {job.dates}
-              </span>
-              <h3 className="font-display text-[26px] font-normal leading-tight text-ink">{job.role}</h3>
-              <p className="text-[16px] leading-snug text-ink-2">{job.org}</p>
-              <p className="label text-[11px] tracking-[0.24em] text-ink-3">{job.place}</p>
-              {job.points.length > 0 && <ul className="mt-2 flex max-w-[54ch] flex-col gap-2">
-                {job.points.map((point) => (
-                  <li key={point} className="relative ps-5 text-[15px] leading-[1.6] text-ink-2">
-                    <span
-                      aria-hidden="true"
-                      className="absolute start-0 top-[0.75em] h-px w-2.5"
-                      style={{ background: past ? "var(--label-blue)" : "var(--label-orange)" }}
-                    />
-                    {point}
-                  </li>
-                ))}
-              </ul>}
-            </Reveal>
+              <Reveal as="li" key={job.role} delay={i * 0.15} className="relative flex flex-col gap-2.5 ps-10 lg:ps-0 lg:pt-12">
+                <span
+                  aria-hidden="true"
+                  className={`absolute start-0 top-[7px] hidden h-0.5 w-[calc(100%+3rem)] lg:block ${past ? "bg-[var(--blue)]" : "border-t-2 border-dashed border-[var(--label-blue)] opacity-50"}`}
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute start-0 top-0 h-4 w-4 rounded-full"
+                  style={past ? { background: "var(--label-blue)" } : { background: "#FFB15C", boxShadow: "0 0 18px #FF8A2B" }}
+                />
+                <span className={`label text-[12px] tracking-[0.3em] ${past ? "text-label-blue" : "text-label-orange"}`}>
+                  {job.dates}
+                </span>
+                <h3 className="font-display text-[26px] font-normal leading-tight text-ink">{job.role}</h3>
+                <p className="text-[16px] leading-snug text-ink-2">{job.org}</p>
+                <p className="label text-[11px] tracking-[0.24em] text-ink-3">{job.place}</p>
+                {job.points.length > 0 && <ul className="mt-2 flex max-w-[54ch] flex-col gap-2">
+                  {job.points.map((point) => (
+                    <li key={point} className="relative ps-5 text-[15px] leading-[1.6] text-ink-2">
+                      <span
+                        aria-hidden="true"
+                        className="absolute start-0 top-[0.75em] h-px w-2.5"
+                        style={{ background: past ? "var(--label-blue)" : "var(--label-orange)" }}
+                      />
+                      {point}
+                    </li>
+                  ))}
+                </ul>}
+              </Reveal>
             );
           })}
         </ol>
