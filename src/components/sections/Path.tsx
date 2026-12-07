@@ -128,12 +128,8 @@ export function Path({ c }: { c: Content }) {
         />
         <span
           aria-hidden="true"
-          className="absolute start-0 end-[14%] top-[7px] hidden h-0.5 lg:block"
-          style={{ background: "linear-gradient(var(--to-end), transparent, var(--blue) 6% 100%)" }}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute end-0 top-[7px] hidden h-0 w-[14%] border-t-2 border-dashed border-[var(--label-blue)] opacity-50 lg:block"
+          className="absolute start-[16.666%] end-[16.666%] top-[7px] hidden h-0.5 lg:block"
+          style={{ background: "var(--blue)" }}
         />
 
         <ol className="relative grid gap-14 lg:grid-cols-3 lg:gap-12">
