@@ -128,13 +128,13 @@ export function Path({ c }: { c: Content }) {
         />
         <span
           aria-hidden="true"
-          className="absolute start-0 top-[7px] hidden h-0.5 lg:block"
-          style={{ insetInlineEnd: "calc(66.666% - 16px)", background: "var(--blue)" }}
+          className="absolute top-[7px] hidden h-0.5 lg:block"
+          style={{ insetInlineStart: "calc(16.666% - 16px)", insetInlineEnd: "50%", background: "var(--blue)" }}
         />
         <span
           aria-hidden="true"
           className="absolute top-[7px] hidden h-0 border-t-2 border-dashed border-[var(--label-blue)] opacity-50 lg:block"
-          style={{ insetInlineStart: "calc(33.333% + 16px)", insetInlineEnd: "calc(33.333% - 32px)" }}
+          style={{ insetInlineStart: "50%", insetInlineEnd: "calc(16.666% - 16px)" }}
         />
 
         <ol className="relative grid gap-14 lg:grid-cols-3 lg:gap-12">
