@@ -196,14 +196,14 @@ function Assembly() {
 function Stack() {
   const { architecture, ui } = useContent();
   const LAYERS = architecture.layers;
-  const reversed = [...LAYERS].map((l, i) => ({ ...l, i })).reverse();
+  const ordered = LAYERS.map((l, i) => ({ ...l, i }));
   const list = useRef<HTMLOListElement>(null);
 
-  // Start building once the foundation (layer 01, at the bottom) is in view.
+  // Start building as soon as the first layer (01) enters the viewport.
   useEffect(() => {
     const el = list.current;
-    const foundation = el?.lastElementChild;
-    if (!el || !foundation) return;
+    const firstLayer = el?.firstElementChild;
+    if (!el || !firstLayer) return;
     if (!("IntersectionObserver" in window)) {
       el.classList.add("is-visible");
       return;
@@ -217,7 +217,7 @@ function Stack() {
       },
       { rootMargin: "0px 0px -10% 0px", threshold: 0.6 },
     );
-    io.observe(foundation);
+    io.observe(firstLayer);
     return () => io.disconnect();
   }, []);
 
@@ -227,9 +227,9 @@ function Stack() {
         <ChapterLabel numeral={ui.numerals[1]}>{architecture.label}</ChapterLabel>
         <Headline content={architecture.title} className="text-[clamp(2.25rem,6vw,3.25rem)] leading-[1.08]" />
       </div>
-      {/* The stack reveals as one, building upward: 01 settles first at the bottom, 07 last at the top. */}
+      {/* Mobile reads top-down: the foundation comes first, followed by each layer above it. */}
       <ol ref={list} className="arch-build mt-14 flex flex-col gap-3">
-        {reversed.map((layer) => (
+        {ordered.map((layer) => (
           <li
             key={layer.name}
             className="flex items-start gap-5"
